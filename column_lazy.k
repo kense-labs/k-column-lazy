@@ -1,7 +1,7 @@
 namespace column_lazy;
 
 import std;
-import .internal.core;
+import .internal.column_lazy_core;
 
 struct PlanSummary {
     ok:             bool = false,
@@ -25,13 +25,13 @@ fn plan_query(ops: const i64[:], n: i64, base_rows: i64) -> PlanSummary {
     }
     var rows = base_rows;
     for i in 1..n {
-        if !core::valid_stage(ops[i]) {
+        if !column_lazy_core::valid_stage(ops[i]) {
             return PlanSummary { ok: false, rc: 1, stages: 0, estimated_rows: 0 };
         }
         if ops[i] == 1 {
             return PlanSummary { ok: false, rc: 2, stages: 0, estimated_rows: 0 };
         }
-        rows = core::est_rows(rows, ops[i]);
+        rows = column_lazy_core::est_rows(rows, ops[i]);
     }
     return PlanSummary { ok: true, rc: 0, stages: n, estimated_rows: rows };
 }

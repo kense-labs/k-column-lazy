@@ -1,4 +1,4 @@
-namespace core;
+namespace column_lazy_core;
 
 import std;
 
