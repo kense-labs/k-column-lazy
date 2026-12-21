@@ -10,13 +10,13 @@ struct PlanSummary {
     estimated_rows: i64  = 0,
 }
 
-fn lazy_diagnostic(rc: i64) -> const u8[:] {
+inline fn lazy_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty plan or invalid stage opcode"; }
     return "lazy plan must start with SCAN(1) and not repeat SCAN";
 }
 
-fn plan_query(ops: const i64[:], n: i64, base_rows: i64) -> PlanSummary {
+inline fn plan_query(ops: const i64[:], n: i64, base_rows: i64) -> PlanSummary {
     if n <= 0 || n > ops.len || base_rows < 0 {
         return PlanSummary { ok: false, rc: 1, stages: 0, estimated_rows: 0 };
     }
